@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nanaawusiitech Collections - IT Solutions & Services</title>
+  <style>
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      font-family: "Poppins", sans-serif;
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background: #f0f0f0;
+      position: relative;
+    }
+
+    /* 🌈 Animated Background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 200%; height: 200%;
+      background: linear-gradient(45deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb,#8ec5fc,#e0c3fc);
+      background-size: 400% 400%;
+      z-index: -1;
+      animation: gradientMove 14s ease infinite;
+    }
+    @keyframes gradientMove {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* Header */
+    header {
+      background: rgba(0,0,0,0.7);
+      color:white;
+      padding:12px 20px;
+      font-size:18px;
+      font-weight:600;
+      letter-spacing:0.5px;
+      position: sticky;
+      top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      box-shadow:0 3px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    header:hover {
+      background: rgba(0,0,0,0.85);
+      transform: scale(1.01);
+    }
+
+    main {
+      padding:40px 20px;
+      animation: fadeIn 1.2s ease-out;
+    }
+    h1 {
+      margin: 20px 0;
+      font-size:24px;
+      color:#111;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      animation: slideDown 0.8s ease-in-out;
+    }
+    p {
+      font-size:16px;
+      margin-bottom:35px;
+      color:#444;
+      animation: fadeIn 1.4s ease-in;
+    }
+
+    /* Service boxes */
+    .service-container {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:25px;
+      padding:10px;
+    }
+    .service-box {
+      background: rgba(255,255,255,0.85);
+      border-radius:18px;
+      padding:22px;
+      width:240px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.15);
+      text-align:center;
+      transition: all 0.5s ease;
+      opacity:0;
+      transform: translateY(40px);
+      backdrop-filter: blur(4px);
+    }
+    .service-box.visible {
+      opacity:1;
+      transform: translateY(0);
+      transition: all 0.8s ease;
+    }
+    .service-box:hover {
+      transform: scale(1.08);
+      box-shadow:0 12px 35px rgba(0,0,0,0.3), 0 0 12px rgba(106,17,203,0.4);
+    }
+    .service-box h3 { color:#333; font-size:18px; margin-bottom:10px; }
+
+    /* Order Button */
+    .order-btn {
+      background: linear-gradient(135deg,#6a11cb,#2575fc);
+      color:white;
+      padding:10px 18px;
+      border:none;
+      border-radius:10px;
+      font-size:14px;
+      cursor:pointer;
+      transition: all 0.4s ease;
+      box-shadow:0 4px 15px rgba(0,0,0,0.15);
+      animation: bounce 2.5s infinite ease-in-out, pulseGradient 5s infinite linear;
+      background-size: 200% 200%;
+    }
+    .order-btn:hover {
+      background: linear-gradient(135deg,#2575fc,#6a11cb);
+      transform: scale(1.1);
+      box-shadow:0 8px 25px rgba(0,0,0,0.35),0 0 10px rgba(106,17,203,0.5);
+    }
+
+    @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+    @keyframes pulseGradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+    footer {
+      margin-top:50px;
+      background: rgba(0,0,0,0.85);
+      color:white;
+      padding:18px;
+      font-size:14px;
+      letter-spacing:0.5px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    footer:hover { transform: scale(1.02); box-shadow:0 -5px 20px rgba(0,0,0,0.2); }
+
+    /* Modal Styles */
+    .modal {
+      display:none;
+      position:fixed;
+      z-index:100;
+      padding-top:80px;
+      left:0; top:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.7);
+      animation: fadeInBg 0.4s ease;
+    }
+    .modal-content {
+      background: rgba(255,255,255,0.96);
+      margin:auto;
+      padding:25px;
+      border-radius:16px;
+      width:90%;
+      max-width:480px;
+      position: relative;
+      animation: slideDownModal 0.5s ease-out;
+      box-shadow:0 10px 25px rgba(0,0,0,0.3);
+      backdrop-filter: blur(6px);
+    }
+    .close {
+      position:absolute;
+      right:18px; top:10px;
+      font-size:26px;
+      color:#666;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .close:hover{color:#000; transform: rotate(90deg);}
+    
+    label{display:block;margin-top:10px;font-weight:600;text-align:left;}
+    input,textarea{
+      width:100%;
+      padding:10px;
+      margin-top:5px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      outline:none;
+      font-size:15px;
+      transition:0.3s;
+    }
+    input:focus,textarea:focus{
+      border-color:#6a11cb;
+      box-shadow:0 0 6px rgba(106,17,203,0.3);
+    }
+
+    .submit-btn{
+      margin-top:15px;
+      width:100%;
+      background:linear-gradient(135deg,#43e97b,#38f9d7);
+      color:white;
+      border:none;
+      padding:12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:16px;
+      transition: all 0.3s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .submit-btn:hover{
+      transform:scale(1.05);
+      background:linear-gradient(135deg,#2ecc71,#1abc9c);
+    }
+    .submit-btn.loading::after{
+      content:"";
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:18px;
+      height:18px;
+      margin:-9px 0 0 -9px;
+      border:3px solid rgba(255,255,255,0.6);
+      border-top-color:#fff;
+      border-radius:50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .success-msg{
+      display:none;
+      margin-top:15px;
+      text-align:center;
+      font-weight:600;
+      color:#28a745;
+    }
+
+    @keyframes fadeInBg{from{opacity:0;}to{opacity:1;}}
+    @keyframes popIn{from{opacity:0;transform:translateY(-30px) scale(0.9);}to{opacity:1;transform:translateY(0) scale(1);}}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    @keyframes slideDown{from{transform:translateY(-20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    @keyframes spin{100%{transform:rotate(360deg);}}
+    @keyframes slideDownModal{0%{transform:translateY(-40px);opacity:0;}100%{transform:translateY(0);opacity:1;}}
+    
+    @media(max-width:600px){
+      .service-box{width:90%;}
+      main{padding:20px 10px;}
+    }
+  </style>
+</head>
+<body>
+  <header>Nanaawusiitech Collections IT Solutions</header>
+
+  <main>
+    <h1>Our Professional IT Services</h1>
+    <p>Select a service below and click "Order Now" to make your request.</p>
+
+    <div class="service-container">
+      <div class="service-box" data-service="Website Development">
+        <h3>🌐 Website Development</h3>
+        <p>Custom business & personal websites with modern UI/UX.</p>
+        <button class="order-btn">Order Now</button>
+      </div>
+      <div class="service-box" data-service="API Integration">
+        <h3>🔗 API Integration</h3>
+        <p>Connect your apps with powerful APIs for automation.</p>
+        <button class="order-btn">Order Now</button>
+      </div>
+      <div class="service-box" data-service="Website Hosting">
+        <h3>☁ Website Hosting</h3>
+        <p>Fast, secure, and reliable hosting for your website.</p>
+        <button class="order-btn">Order Now</button>
+      </div>
+      <div class="service-box" data-service="USSD Development">
+        <h3>📱 USSD Applications</h3>
+        <p>Interactive USSD apps for businesses and services.</p>
+        <button class="order-btn">Order Now</button>
+      </div>
+      <div class="service-box" data-service="Mobile App Development">
+        <h3>📲 Mobile App Development</h3>
+        <p>Beautiful and functional Android & iOS applications.</p>
+        <button class="order-btn">Order Now</button>
+      </div>
+      <div class="service-box" data-service="Cybersecurity Setup">
+        <h3>🔐 Cybersecurity Setup</h3>
+        <p>Protect your business data and networks securely.</p>
+        <button class="order-btn">Order Now</button>
+      </div>
+      <div class="service-box" data-service="Database Setup">
+        <h3>💾 Database Setup</h3>
+        <p>Professional MySQL, Firebase & MongoDB setup.</p>
+        <button class="order-btn">Order Now</button>
+      </div>
+      <div class="service-box" data-service="Tech Consultation">
+        <h3>💡 Tech Consultation</h3>
+        <p>Expert advice and tech strategies for your projects.</p>
+        <button class="order-btn">Order Now</button>
+      </div>
+      <div class="service-box" data-service="Domain Registration">
+        <h3>🌍 Domain Registration</h3>
+        <p>Get your unique domain name quickly and easily.</p>
+        <button class="order-btn">Order Now</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Form -->
+  <div id="serviceModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalTitle">Service Request</h2>
+      <form id="serviceForm" action="https://formsubmit.co/awusiemmanuel604@gmail.com" method="POST">
+        <input type="hidden" name="_cc" value="emmanuelawusi805@gmail.com" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_subject" id="formSubject" value="New Service Request" />
+
+        <label>Full Name:</label>
+        <input type="text" name="Full Name" required placeholder="Enter your full name" />
+
+        <label>Email:</label>
+        <input type="email" name="Email" required placeholder="Enter your email address" />
+
+        <label>Phone Number:</label>
+        <input type="tel" name="Phone Number" placeholder="Enter your phone number" />
+
+        <label>Message:</label>
+        <textarea name="Message" rows="4" placeholder="Describe your request..." required></textarea>
+
+        <button type="submit" class="submit-btn">Submit Request</button>
+      </form>
+      <div id="successMessage" class="success-msg">
+        ✅ Your message has been submitted successfully!
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 Nanaawusiitech Collections. All Rights Reserved.</footer>
+
+  <script>
+    const modal = document.getElementById("serviceModal");
+    const form = document.getElementById("serviceForm");
+    const successMessage = document.getElementById("successMessage");
+    const modalTitle = document.getElementById("modalTitle");
+    const formSubject = document.getElementById("formSubject");
+    const closeBtn = document.getElementsByClassName("close")[0];
+    const serviceBoxes = document.querySelectorAll(".service-box");
+    const submitBtn = document.querySelector(".submit-btn");
+
+    // Scroll animation for service boxes
+    const revealOnScroll = () => {
+      const trigger = window.innerHeight * 0.9;
+      serviceBoxes.forEach((box) => {
+        const top = box.getBoundingClientRect().top;
+        if(top < trigger) box.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // Open modal
+    document.querySelectorAll(".order-btn").forEach(btn => {
+      btn.addEventListener("click", e => {
+        const service = e.target.closest(".service-box").getAttribute("data-service");
+        modalTitle.textContent = service + " Order";
+        formSubject.value = "New " + service + " Request";
+        modal.style.display = "block";
+      });
+    });
+
+    // Close modal
+    closeBtn.onclick = () => modal.style.display="none";
+    window.onclick = e => { if(e.target==modal) modal.style.display="none"; }
+
+    // Form submit with loader
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      submitBtn.classList.add("loading");
+      const formData = new FormData(form);
+
+      fetch(form.action, { method: "POST", body: formData })
+        .then(res => {
+          submitBtn.classList.remove("loading");
+          if(res.ok){
+            form.reset();
+            successMessage.style.display="block";
+            setTimeout(()=>{ successMessage.style.display="none"; modal.style.display="none"; }, 2500);
+          } else alert("Error submitting form. Try again.");
+        })
+        .catch(err => {
+          submitBtn.classList.remove("loading");
+          alert("Error: " + err.message);
+        });
+    });
+  </script>
+</body>
+</html>
